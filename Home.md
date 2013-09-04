@@ -2,7 +2,7 @@
 
 ## v0.1
 
-1. [Getting started](Getting-started)
+1. [Getting started](https://github.com/PuerkitoBio/agora/wiki/Getting-started)
 2. Similarities and differences with Go
 3. Language reference
 4. Standard library
