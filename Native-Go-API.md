@@ -1,5 +1,3 @@
-# Native Go API
-
 This article explains how to call agora from a Go program and how to build a native module in Go to expose it to agora programs.
 
 The agora programming language is built in Go and is meant to be easily embedded into Go programs. Agora itself is a collection of Go packages, [documented on godoc.org][godoc] from the source code comments.
