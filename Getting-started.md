@@ -91,7 +91,7 @@ func changeCase(word) {
 	if word >= "a" {
 		return s.ToUpper(word)
 	}
-  return s.ToLower(word)
+	return s.ToLower(word)
 }
 
 // Loop over all received arguments
