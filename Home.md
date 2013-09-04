@@ -6,7 +6,7 @@
 2. [Similarities and differences with Go](https://github.com/PuerkitoBio/agora/wiki/Similarities-and-differences-with-Go)
 3. Language reference
 4. Standard library
-5. Native Go API
+5. [Native Go API](https://github.com/PuerkitoBio/agora/wiki/Native-Go-API)
 6. [Bytecode format](https://github.com/PuerkitoBio/agora/wiki/Bytecode-format)
 7. Assembly code format
 8. [Command-line tool](https://github.com/PuerkitoBio/agora/wiki/Command-line-tool)
