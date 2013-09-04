@@ -36,6 +36,10 @@ Agora is syntactically very similar to Go. But its goal is obviously not to be a
 
 * There are no multiple return values, functions can only return a single value.
 
+* There is no *short statement* allowed in a `if` statement before the condition.
+
+* The only scope of variables is the function scope, but all variables must be *defined* (using the `:=` operator) before they can be used.
+
 * There are *truthy* and *falsy* values other than the boolean `true` and `false`. Namely, the `0` number, the empty string, `nil` and `false` are all false. An object can also be false if it provides a meta-method `__toBool`.
 
 * The `panic` built-in function takes a value and raises an error with it. However, it *doesn't* raise if the value is falsy. This is symmetric with the behaviour of `recover`.
