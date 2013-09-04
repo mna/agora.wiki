@@ -1,3 +1,5 @@
+# Native Go API
+
 This article explains how to call agora from a Go program and how to build a native module in Go to expose it to agora programs.
 
 The agora programming language is built in Go and is meant to be easily embedded into Go programs. Agora itself is a collection of Go packages, [documented on godoc.org][godoc] from the source code comments.
@@ -199,7 +201,7 @@ A native module should define a static, permanent ID, much like Go's import path
 
 The `Run()` method is a little more involved. 
 
-First, since the runtime panics when it encounters an error, the `Run()` method must be ready to recover from panics and return the error as second return value. This is such a common pattern that a helper function is made available, `runtime.PanicToError(*error)`. It is usually called in a `defer` statement, with a pointer to the (named) error return value as argument, so that if a panic is recovered, it is see.in the error variable that will be returned by the function.
+First, since the runtime panics when it encounters an error, the `Run()` method must be ready to recover from panics and return the error as second return value. This is such a common pattern that a helper function is made available, `runtime.PanicToError(*error)`. It is usually called in a `defer` statement, with a pointer to the (named) error return value as argument, so that if a panic is recovered, it is set in the error variable that will be returned by the function.
 
 Second, it should cache its return value so that multiple imports of this module get the same value.
 
@@ -223,9 +225,10 @@ func (m *MyMod) SetCtx(ctx *runtime.Ctx) {
 
 // Not interested in any argument in this case. Note the named return values.
 func (m *MyMod) Run(_ ...runtime.Val) (v runtime.Val, err error) {
-  d) error return value as argument, so that if a panic is recovered, it is see.in the error variable that will be returned by the function.
-
-Second, it should cache 
+    // Handle the panics, convert to an error
+    defer runtime.PanicToError(&err)
+    // Check the cache, create the return value if unavailable
+    if m.ob == nil {
         // Prepare the object
         m.ob = runtime.NewObject()
         // Export some functions...
@@ -235,19 +238,18 @@ Second, it should cache
 }
 ```
 
-To expose multiple functions (even though only one is added in this example), an object is created and the functions are set on its keys. The key value is the value to use to call the function. Primitive values can also be exposed, as well as sub-objects, after all this is the usual `runtime.Object` value.Ctx) {
-	m.ctx = ctx
-}
+To expose multiple functions (even though only one is added in this example), an object is created and the functions are set on its keys. The key value is the value to use to call the function. Primitive values can also be exposed, as well as sub-objects, after all this is the usual `runtime.Object` value. We'll look at the native function next, but first here is an example of how to use this module from within agora:
 
-// Not interested in any argument in this case. Note the named return values.
-func (m *MyMod) Run(_ ...runtime.Val) (v runtm/PuerkitoBio/mymod")
+```
+mymod := import("github.com/PuerkitoBio/mymod")
 return mymod.MyFunc(4, 9)
 ```
 
 ### The native function
 
-The `runtime.NativeFunc` type implements the standard `runtime.Val` interface, so it is a valid agora value that can be passed around like any other. It is created by calling `runtime.NewNativeFunc()` that takes an execution context, a name and a Go function as s...
-        m.ob.Set(runtime.String("MyFunc"), runtime.NewNativeFunc(m.ctx, "mymod.MyFunc"function requires explanation. It must have the `runtime.FuncFn` type, which imposes the following signature:
+The `runtime.NativeFunc` type implements the standard `runtime.Val` interface, so it is a valid agora value that can be passed around like any other. It is created by calling `runtime.NewNativeFunc()` that takes an execution context, a name and a Go function as argument.
+
+We've already seen the `runtime.Ctx` type, and the name is a string, but the Go function requires explanation. It must have the `runtime.FuncFn` type, which imposes the following signature:
 
 ```Go
 type FuncFn func(...Val) Val
