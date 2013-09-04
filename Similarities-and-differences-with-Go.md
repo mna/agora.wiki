@@ -1,3 +1,5 @@
+# Similarities and differences between Go and Agora
+
 Agora is syntactically very similar to Go. But its goal is obviously not to be a clone, so there are also important differences. Most of those differences support the goal of making a *looser*, dynamic and simple interpreted language that complements Go. This article documents these similarities and differences.
 
 ## Similarities
@@ -36,10 +38,6 @@ Agora is syntactically very similar to Go. But its goal is obviously not to be a
 
 * There are no multiple return values, functions can only return a single value.
 
-* There is no *short statement* allowed in a `if` statement before the condition.
-
-* The only scope of variables is the function scope, but all variables must be *defined* (using the `:=` operator) before they can be used.
-
 * There are *truthy* and *falsy* values other than the boolean `true` and `false`. Namely, the `0` number, the empty string, `nil` and `false` are all false. An object can also be false if it provides a meta-method `__toBool`.
 
 * The `panic` built-in function takes a value and raises an error with it. However, it *doesn't* raise if the value is falsy. This is symmetric with the behaviour of `recover`.
@@ -53,4 +51,7 @@ Agora is syntactically very similar to Go. But its goal is obviously not to be a
 * There is no multi-thread (goroutine) or channel support. Agora code must be single-threaded, although different execution contexts *can* be run in parallel.
 
 * There are no slices or maps, the only compound data structure is the object. It can represent a slice and a map, and eventually will be optimized for when used as a slice/array.
-'''
+
+Next: [Language reference][ref]
+
+[ref]: https://github.com/PuerkitoBio/agora/wiki/Language-reference
