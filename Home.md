@@ -7,7 +7,7 @@
 3. Language reference
 4. Standard library
 5. Native Go API
-6. Bytecode format
+6. [Bytecode format](https://github.com/PuerkitoBio/agora/wiki/Bytecode-format)
 7. Assembly code format
 8. Command-line tool
 9. Roadmap
