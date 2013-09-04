@@ -1,6 +1,6 @@
-# The agora programming language
+## The agora programming language
 
-## v0.1
+### v0.1
 
 1. [Getting started](https://github.com/PuerkitoBio/agora/wiki/Getting-started)
 2. [Similarities and differences with Go](https://github.com/PuerkitoBio/agora/wiki/Similarities-and-differences-with-Go)
