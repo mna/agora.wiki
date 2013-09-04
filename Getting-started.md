@@ -124,12 +124,15 @@ That's it! In future versions, a `for range` construct will be available, and 	p
 * The [language reference][ref]
 * The [index of the documentation wiki][wiki]
 
+Next: [Similarities and differences with Go][next]
+
 [go]: http://golang.org/doc/install
 [gopath]: http://golang.org/doc/code.html#GOPATH
-[native]: 
-[design]: 
+[native]: https://github.com/PuerkitoBio/agora/wiki/Native-Go-API
+[design]: https://github.com/PuerkitoBio/agora/wiki/Design-and-architecture
 [godoc]: http://godoc.org/github.com/PuerkitoBio/agora
-[ref]: 
+[ref]: https://github.com/PuerkitoBio/agora/wiki/Language-reference
 [wiki]: https://github.com/PuerkitoBio/agora/wiki
-[bytecode]:
-[assembly]:
+[bytecode]: https://github.com/PuerkitoBio/agora/wiki/Bytecode-format
+[assembly]: https://github.com/PuerkitoBio/agora/wiki/Assembly-code-format
+[next]: https://github.com/PuerkitoBio/agora/wiki/Similarities-and-differences-with-Go
