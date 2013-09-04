@@ -1,5 +1,3 @@
-# Getting started
-
 This article will get you up to speed in installing and using the agora programming language.
 
 ## Installation
