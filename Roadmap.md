@@ -2,7 +2,7 @@ The v0.1 release was a huge step to take this project off the ground, but it is 
 
 Everything except the major goals of the language should be considered unstable, and everything could change. The native API is not frozen, the VM is not frozen, the compiler is definitely not frozen (thank god!) and even the syntax, runtime design and stdlib are not frozen. What *is* frozen is that this is and will remain a dynamically-typed, dynamically-loaded, garbage collected, embeddable language with a syntax close to Go.
 
-The following is by no means a rigid contract, more like an overview of the projected roadmap.
+The following is by no means a rigid contract, more like an overly optimistic overview of the projected roadmap.
 
 ## v0.2
 
