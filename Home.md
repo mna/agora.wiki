@@ -10,5 +10,5 @@
 6. [Bytecode format](https://github.com/PuerkitoBio/agora/wiki/Bytecode-format)
 7. [Assembly code format](https://github.com/PuerkitoBio/agora/wiki/Assembly-code-format)
 8. [Command-line tool](https://github.com/PuerkitoBio/agora/wiki/Command-line-tool)
-9. Roadmap
+9. [Roadmap](https://github.com/PuerkitoBio/agora/wiki/Roadmap)
 10. Design and architecture
