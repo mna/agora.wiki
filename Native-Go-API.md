@@ -111,7 +111,7 @@ type Val interface {
 	dumper
 }
 type Converter interface {
-	Int() int
+	Int() int64
 	Float() float64
 	String() string
 	Bool() bool
@@ -150,7 +150,7 @@ It is highly possible that in future versions, the `Int` type will disappear in 
 ```Go
 type Bool bool
 type Float float64
-type Int int
+type Int int64
 type String string
 ```
 
