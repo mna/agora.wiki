@@ -31,7 +31,7 @@ The `ast` sub-command prints the abstract syntax tree of an agora source code fi
 Options:
 
 ```
--0 (--output) : save to this output file
+-o (--output) : save to this output file
 -e (--all-errors) : print all errors, not just a summary
 ```
 
@@ -71,7 +71,9 @@ Options:
 ```
 -a (--from-asm) : compile and execute from an assembly source file
 -d (--debug) : run in debug mode
--S (--nostdlib) : do not register the stdlib in the execution context
+-o (--output) : save to this output file
+-R (--no-result) : do not print the result value
+-S (--no-stdlib) : do not register the stdlib in the execution context
 ```
 
 ## version
