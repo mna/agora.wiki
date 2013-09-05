@@ -10,7 +10,8 @@ The tool supports the following sub-commands:
 * version : print the current agora version
 
 ## Shebang #!
-It is also possible to run scripts with the shebang notation on Unix-y systems. For example, provided that the `agora` command-line is in your `$PATH`:
+
+It is also possible to run scripts with the [shebang notation][shebang] on Unix-y systems. For example, provided that the `agora` command-line is in your `$PATH`:
 
 ```
 #!/usr/bin/env agora run -R
@@ -18,7 +19,7 @@ fmt := import("fmt")
 fmt.Println("Hello from agora!")
 ```
 
-The agora scanner will recognize the `#!` if it is on the first line, at the very beginning of the file, and will treat it like a comment.
+You just need to set your script file to be executable (`chmod +x FILE`) and then it can be run like any shell script. The agora scanner will recognize the `#!` if it is on the first line, at the very beginning of the file, and will treat it like a comment.
 
 ## asm
 
@@ -96,3 +97,4 @@ The `version` sub-command prints the current agora version.
 Next: [Roadmap][next]
 
 [next]: https://github.com/PuerkitoBio/agora/wiki/Roadmap
+[shebang]: http://en.wikipedia.org/wiki/Shebang_(Unix)
