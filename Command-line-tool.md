@@ -9,6 +9,7 @@ The tool supports the following sub-commands:
 * run : compile and execute agora source
 * version : print the current agora version
 
+## Shebang #!
 It is also possible to run scripts with the shebang notation on Unix-y systems. For example, provided that the `agora` command-line is in your `$PATH`:
 
 ```
