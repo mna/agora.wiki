@@ -9,6 +9,16 @@ The tool supports the following sub-commands:
 * run : compile and execute agora source
 * version : print the current agora version
 
+It is also possible to run scripts with the shebang notation on Unix-y systems. For example, provided that the `agora` command-line is in your `$PATH`:
+
+```
+#!/usr/bin/env agora run -R
+fmt := import("fmt")
+fmt.Println("Hello from agora!")
+```
+
+The agora scanner will recognize the `#!` if it is on the first line, at the very beginning of the file, and will treat it like a comment.
+
 ## asm
 
 `agora asm [OPTIONS] FILE`
