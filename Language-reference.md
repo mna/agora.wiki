@@ -225,3 +225,23 @@ A return statement exits the current function. The return statement of the top-l
 A function is not required to have a return statement, a default `return nil` statement is automatically added by the compiler if the last statement of the function is not a `return`.
 
 A `return` must be followed by an expression, i.e. `return true`. This is the value that is going to be returned by the function. Only a single value can be returned.
+
+### The break statement
+
+A `break` statement terminates the execution of the innermost `for` loop. Agora does not support labels, so it cannot break multiple embedded loops. It is an invalid statement outside a `for` loop.
+
+```
+for {
+    if age > 40 {
+        break
+    }
+}
+```
+
+### The continue statement
+
+A `continue` statement skips the rest of the `for` body and jumps to the execution of the `post` statement of the 3-part `for`, or to the execution of the `condition` in a `while`-equivalent `for` loop, or to the first statement of the `for` body in an infinite loop.
+
+It is an invalid statement outside a `for` loop.
+
+## Built-in functions
