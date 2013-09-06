@@ -259,4 +259,4 @@ Because `recover` returns the eventual error, it cannot return the return value 
 
 An object can have keys of any value except `nil`. The dot notation implicitly creates a string key, so `obj.key = 3` is equivalent to `obj["key"] = 3`. The `[]` notation is required to create keys of other types. Assigning `nil` to an object's key removes the key from the object.
 
-Next: 
+Next: [Standard library](https://github.com/PuerkitoBio/agora/wiki/Standard-library)
