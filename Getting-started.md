@@ -112,9 +112,9 @@ That's it! In future versions, a `for range` construct will be available, and 	p
 
 ## More resources
 
-* The [godoc source code documentation][godoc]
 * The [language reference][ref]
-* The [index of the documentation wiki][wiki]
+* The [index of the wiki][wiki]
+* The [godoc source code documentation][godoc]
 
 Next: [Similarities and differences with Go][next]
 
