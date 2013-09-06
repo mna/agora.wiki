@@ -11,4 +11,4 @@
 7. [Assembly code format](https://github.com/PuerkitoBio/agora/wiki/Assembly-code-format)
 8. [Command-line tool](https://github.com/PuerkitoBio/agora/wiki/Command-line-tool)
 9. [Roadmap](https://github.com/PuerkitoBio/agora/wiki/Roadmap)
-10. Design and architecture
+10. [Virtual machine](https://github.com/PuerkitoBio/agora/wiki/Virtual-machine)
