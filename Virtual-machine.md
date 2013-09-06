@@ -56,3 +56,7 @@ The full list of opcodes is available in /bytecode/opcodes.go, while the list of
 * **EQ | LT | LTE | GT | GTE** : pops two values from the stack, compares them, and pushes the boolean result for the operation (the comparison returns 1 if greater, 0 if equal and -1 if lower).
 * **TEST** : pops one value from the stack, tests its boolean representation, if it is `false`, jumps forward `ix` instructions.
 * **JMP** : if the flag is `Jf`, jumps forward `ix` instructions, if it is `Jb`, jumps backward `ix + 1` instructions (because the `pc` is already pointing on the next instruction).
+* **NEW** : creates a new object and pushes it on the stack. If `ix` is greater than 0, pops `2*ix` values from the stack, initializing fields on the object in `ix` pair of values representing the key and the value.
+* **SFLD** : pops three values from the stack (`object`, `key` and `value` in order of pops) and sets the `object`'s `key` to `value`. It panics if `object` is not an object.
+* **GFLD** : pops two values from the stack (`object` and `key` in order of pops) and pushes the value of the `object`'s `key` onto the stack. It panics if `object` is not an object.
+* **CFLD** : pops two values from the stack (`object` and `key` in order of pops) and `ix` additional values representing the arguments, and calls the method `object.key()` with those arguments, pushing the return value of the function on the stack. It panics if `object` is not an object.
