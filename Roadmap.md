@@ -16,8 +16,8 @@ The features envisioned for v0.2 are:
 * Support closures.
 * Support coroutines.
 * Using coroutines, support a flexible, extensible `for ... range` notation.
-* Better/more tests
-* Fix bugs
+* Better/more tests.
+* Fix bugs.
 
 This will probably be enough for this version.
 
@@ -30,8 +30,9 @@ The backlog will no doubt have time to fill up until then, but as it stands toda
 * Optimize the object when used as an array (dense integer keys).
 * Support comma-separated list of assignments (for `:=` and `=`).
 * Introduce the `switch` statement.
-* Better/more tests
-* Fix bugs
+* Support interacting with Go channels.
+* Better/more tests.
+* Fix bugs.
 
 ## Beyond
 
