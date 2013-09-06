@@ -70,7 +70,13 @@ At the moment there is an inconsistency between what is accepted by the compiler
 
 ### Boolean literals
 
-Booleans are represented with the `true` and `false` literal values.
+Booleans are represented with the `true` and `false` literal values. However, in addition to the true boolean values, agora treats some values as "truthy" and "falsy". It is easier to list the "falsy" values, everything else being "truthy":
+
+* The `false` boolean value
+* The empty string value
+* The number zero (`0`)
+* The `nil` value
+* An object with a `__toBool` meta-method that returns `false`
 
 ### Nil literal
 
@@ -171,3 +177,51 @@ Most operators have the obvious meaning.
 * `%=` : computes the modulo of an existing variable with a value, and assigns it to itself
 * `++` : adds 1 to an existing variable, and assigns it to itself
 * `--` : subtracts 1 from an existing variable, and assigns it to itself
+
+## Statements
+
+### Increment and decrement
+
+Unlike in some languages such as C, and like Go, the `++` and `--` operators are statements and not expressions, they do not produce a value on the stack. So the statement `a := b++` is invalid.
+
+### The if statement
+
+The `if` statement evaluates the condition next to the `if` keyword, and if it is "truthy", it executes the statements in the body of the `if` (note that "truthy" is different than the stricter "boolean true").
+
+An optional `else` statement may be present. The statements within the `else` block are executed if the `if` condition is "falsy". The `else` part may introduce another `if`.
+
+Parentheses are not required around the `if` condition.
+
+```
+if "mystring" && 0 {
+    // This won't execute because 0 is falsy
+} else if myVar > 38 {
+    // This depends on the value of myVar
+} else {
+    // Otherwise this is executed
+}
+```
+
+### The for statement
+
+The `for` statement can currently take three different forms: an infinite loop, a `while` equivalent, and a traditional 3-part `for`. In future versions, there will be support for a custom iterator-based `for range` notation.
+
+The infinite loop is the most simple, it is equivalent to `for true {}` and takes the form `for { }`.
+
+The `while` equivalent takes the form of `for <condition> { }` where `condition` evaluates to truthy or falsy. The loop continues while the condition is "truthy".
+
+Finally, the 3-part `for` is the most traditional form, that looks like `for <init>; <condition>; <post> { }`. The `init` part is evaluated before entering the loop, then the `condition` part is evaluated, and if it is "truthy", the body of the `for` is executed. At the end of the body, the `post` statement is evaluated before returning to the `condition`, until the `condition` evaluates to "falsy".
+
+```
+for i := 0; i < 10; i++ {
+    // Body
+}
+```
+
+### The return statement
+
+A return statement exits the current function. The return statement of the top-level function of the module terminates the module's execution, returning its return value to the caller. The return statement of the top-level function of the initial module returns the value to the Go host.
+
+A function is not required to have a return statement, a default `return nil` statement is automatically added by the compiler if the last statement of the function is not a `return`.
+
+A `return` must be followed by an expression, i.e. `return true`. This is the value that is going to be returned by the function. Only a single value can be returned.
