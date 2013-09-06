@@ -127,7 +127,7 @@ func Add(x, y) {
 }
 ```
 
-Functions may receive more or less arguments than expected. In the former case, the extra argument variables have the `nil` value. In the latter case, the extra arguments can be retrieved via the `args` reserved identifier, which is an array-like object that holds *all* arguments passed to the function, at keys `0` to `len(args)-1`.
+Functions may receive more or less arguments than expected. In the former case, the extra arguments can be retrieved via the `args` reserved identifier, which is an array-like object that holds *all* arguments passed to the function, at keys `0` to `len(args)-1`. In the latter case, the extra argument variables have the `nil` value.
 
 If the function was assigned to an object's field, and was called with the object notation, then its `this` reserved identifier is set to the object.
 
