@@ -80,9 +80,21 @@ The nil value is represented with `nil`.
 
 Objects are represented using the `{key: value, otherkey: value}` notation, which may be used recursively.
 
+## Defining variables
+
+A variable must be defined before it can be used. A new variable is introduced using the `:=` operator, which also explicitly assigns its initial value. Variables are also implicitly defined when they appear as arguments of a function, or as name of a function in the *function statement* notation, explained later.
+
+### Scopes
+
+All variables are declared in the scope of the function where they are defined. All module-level variables are scoped in the top-level function (the module).
+
+The only way to expose information is to return a value. When a module imports another module, it only gets access to the value returned by the imported module. With the object type, using different keys, it is possible to expose multiple functions and values.
+
 ## Functions
 
-A function prototype is introduced using the `func` keyword. It can be used as a statement and as an expression:
+An agora source file is called a "module" and it is implicitly a function, without the `func` keyword. It is often called the top-level function.
+
+Other functions are introduced using the `func` keyword. It can be used as a statement and as an expression:
 
 ```
 // Statement
@@ -128,6 +140,34 @@ noThis := obj.MyFunc
 noThis() // Error
 ```
 
-## Scopes
+## Operators
 
-All variables are declared in the scope of the function where they are defined, using the `:=` operator, or the arguments and function names. All module-level variables are scoped in the top-level function (the module).
+Most operators have the obvious meaning.
+
+* `+` : adds two values
+* `-` : subtracts two values, or unary minus of a single value, depending on context
+* `*` : multiplies two values
+* `/` : divides two values
+* `%` : returns the modulo of two values
+* `==` : compares two values for equality
+* `!=` : compares two values for inequality
+* `<` : compares two values for lower-than
+* `>` : compares two values for greater-than
+* `<=` : compares two values for lower-than or equal
+* `>=` : compares two values for greater-than or equal
+* `?:` : ternary operator, checks the initial condition before the `?`, if true, evaluates the expression after the `?`, if false, evaluates the expression after the `:`
+* `&&` : boolean "and" of two values
+* `||` : boolean "or" of two values
+* `!` : boolean negation of a value
+
+### Assignment operators
+
+* `:=` : defines a new variable and assigns a value to it
+* `=` : assigns a value to an existing variable (or a field of an existing variable, if it is an object)
+* `+=` : adds a value to an existing variable, and assigns it to itself
+* `-=` : subtracts a value from an existing variable, and assigns it to itself
+* `*=` : multiplies a value by an existing variable, and assigns it to itself
+* `/=` : divides a value from an existing variable, and assigns it to itself
+* `%=` : computes the modulo of an existing variable with a value, and assigns it to itself
+* `++` : adds 1 to an existing variable, and assigns it to itself
+* `--` : subtracts 1 from an existing variable, and assigns it to itself
