@@ -182,7 +182,7 @@ Most operators have the obvious meaning.
 
 ### Increment and decrement
 
-Unlike in some languages such as C, and like Go, the `++` and `--` operators are statements and not expressions, they do not produce a value on the stack. So the statement `a := b++` is invalid.
+Unlike in some languages such as C, and like Go, the `++` and `--` operators are statements and not expressions, they do not produce a value on the stack. So the statement `a := b++` is invalid. Those are postfix operators, they cannot be used as prefix.
 
 ### The if statement
 
