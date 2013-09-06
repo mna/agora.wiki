@@ -254,3 +254,9 @@ Agora has four (4) predeclared built-in functions. They are first-class function
 * **len** : takes a single value as argument. If it is `nil`, returns `0`. If it is an object, returns the number of fields defined on the object (this behaviour may be overridden if the object has a `__len` meta-method). Otherwise it returns the length of the string value.
 
 Because `recover` returns the eventual error, it cannot return the return value of the function that is executed. So if required, the function passed to `recover` should be a function value that stores its return value in an outer-scoped variable (eventually a closure, when the feature is added).
+
+## Objects
+
+An object can have keys of any value except `nil`. The dot notation implicitly creates a string key, so `obj.key = 3` is equivalent to `obj["key"] = 3`. The `[]` notation is required to create keys of other types. Assigning `nil` to an object's key removes the key from the object.
+
+Next: 
