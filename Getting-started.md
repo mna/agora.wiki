@@ -17,6 +17,8 @@ $ go test -short ./...
 
 Again, the dot-slash-three-dots is part of the command, literally. This will run the tests of the various agora packages - skipping the long-running ones - and should all succeed, displaying `ok` at the start of each line (some subdirectories may not have tests, in which case it will display a `?`, this is normal).
 
+Please note that at the moment, agora has only been tested on 64-bit Linux Ubuntu 13.04 and 64-bit Mac OSX 10.8.
+
 ## Introduction to agora
 
 ### Agora is dynamically-typed
