@@ -2,7 +2,7 @@ This article will get you up to speed in installing and using the agora programm
 
 ## Installation
 
-Provided you already have the [Go language][go] installed - the only agora dependency - and [your `$GOPATH` environment variable setup correctly][gopath], this is a simple matter of running this command:
+Provided you already have the [Go language][go] installed and [your `$GOPATH` environment variable setup correctly][gopath], this is a simple matter of running this command:
 
 `go get github.com/PuerkitoBio/agora/...`
 
