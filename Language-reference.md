@@ -253,7 +253,18 @@ Agora has four (4) predeclared built-in functions. They are first-class function
 * **recover** : takes at least a single value as argument, which must be a function. If more values are provided, they are passed as arguments to the function. It executes the function and catches any error (panic) that the function may raise (it runs the function in *protected mode*). If an error is caught, it returns it, otherwise it returns `nil`.
 * **len** : takes a single value as argument. If it is `nil`, returns `0`. If it is an object, returns the number of fields defined on the object (this behaviour may be overridden if the object has a `__len` meta-method). Otherwise it returns the length of the string value.
 
-Because `recover` returns the eventual error, it cannot return the return value of the function that is executed. So if required, the function passed to `recover` should be a function value that stores its return value in an outer-scoped variable (eventually a closure, when the feature is added).
+Because `recover` returns the eventual error, it cannot return the return value of the function that is executed. So if required, the function passed to `recover` should be a function value that stores its return value in an outer-scoped variable (eventually a closure, when the feature is added), like so:
+
+```
+a := nil
+err := recover(func() {
+	a = "storing return value"
+})
+if err {
+	// Handle error
+}
+return a
+```
 
 ## Objects
 
