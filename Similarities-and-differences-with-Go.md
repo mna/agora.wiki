@@ -44,7 +44,7 @@ Agora is syntactically very similar to Go. But its goal is obviously not to be a
 
 * The `recover` built-in function takes a function as parameter, and executes it in protected mode. By default, a runtime error is a panic, and stops all agora code execution to return the error to the Go host program (the second value returned from `module.Run()`). To *catch* errors in agora code, the `recover` function must be used, this is what is called the protected mode (similar to Lua error handling). `recover` runs the provided function, and if an error occurs, it catches it and returns it. Otherwise it returns `nil`.
 
-* Field access can *also* be done using an array-like syntax, `object["key"] = value`. Any type can be used as the key, and when assigning to a field using the `.` operator, the key is implicitly a string (denoted by the identifier of the field), so `object.key` is equivalent to `object["key"]`.
+* Field access can *also* be done using an array-like syntax, `object["key"] = value`. Any type except `nil` can be used as the key, and when assigning to a field using the `.` operator, the key is implicitly a string (denoted by the identifier of the field), so `object.key` is equivalent to `object["key"]`.
 
 * There are no bitwise operators.
 
