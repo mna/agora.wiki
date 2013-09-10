@@ -15,7 +15,7 @@ Agora supports two forms of comments:
 
 ### Semicolons
 
-Statements are terminated with a semicolon, but the may be omitted in the source code. The scanner stage of the compiler automatically inserts the semicolons if the last token on the line is:
+Statements are terminated with a semicolon, but the `;` may be omitted in the source code. The scanner stage of the compiler automatically inserts the semicolons if the last token on the line is:
 
 * an identifier
 * a literal value
