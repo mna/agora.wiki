@@ -176,7 +176,7 @@ type Func interface {
 
 So it adds the `Call` method to the common `Val` behaviour. There are two implementations of this interface, `runtime.AgoraFunc` and `runtime.NativeFunc`. Only the native function can be created via the native Go API, the agora functions are created internally by the runtime when executing an agora module.
 
-The `Object` is a struct that adds four methods, `Get(key Val) Val`, `Set(key Val, v Val)`, `Len() Val` and the package private `callMethod(Val, ...Val) Val`. It is created by the `runtime.NewObject()` function.
+The `Object` is an interface that adds four methods, `Get(key Val) Val`, `Set(key Val, v Val)`, `Len() Val` and the package private `callMethod(Val, ...Val) Val`. It is created by the `runtime.NewObject()` function. Using anonymous struct embedding, it is possible to create custom `Object`s (see for example the `runtime/stdlib.file` struct in /runtime/stdlib/os.go).
 
 ## Building a native module
 
@@ -210,7 +210,7 @@ type MyMod struct {
     // The execution context
     ctx *runtime.Ctx
     // The returned value
-    ob  *runtime.Object
+    ob  runtime.Object
 }
 func (m *MyMod) ID() string {
     return "github.com/PuerkitoBio/mymod"
