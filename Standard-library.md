@@ -7,3 +7,5 @@ There are currently five (5) stdlib modules:
 * **math** to provide the usual mathematical functions, a subset of Go's `math` and `math/rand` packages.
 * **os** to provide file access and process manipulation, a subset of Go's `os`, `os/exec` and `io/ioutil` packages.
 * **strings** to provide string manipulation functions and regular expressions, a subset of Go's `strings` and `regexp` packages.
+
+Next: [Native Go API](https://github.com/PuerkitoBio/agora/wiki/Native-Go-API)
