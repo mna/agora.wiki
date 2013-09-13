@@ -28,4 +28,11 @@ The `conv` module exposes the following methods:
 * **IsAbs(val)** : returns true if val is an absolute path.
 * **Join(vals...)** : joins any number of path elements into a single path, and returns the resulting path.
 
+## fmt
+
+* **Print(vals...)** : prints the vals to stdout.
+* **Println(vals...)** : prints the vals to stdout, then prints a newline.
+* **Scanln()** : reads text up to a newline character from stdin.
+* **Scanint()** : reads and returns an integer value from stdin.
+
 Next: [Native Go API](https://github.com/PuerkitoBio/agora/wiki/Native-Go-API)
