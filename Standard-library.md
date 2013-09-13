@@ -35,4 +35,35 @@ The `conv` module exposes the following methods:
 * **Scanln()** : reads text up to a newline character from stdin.
 * **Scanint()** : reads and returns an integer value from stdin.
 
+## math
+
+* **Pi** : number field that holds the Pi value.
+* **Abs(val)** : returns the absolute value of val.
+* **Acos(val)** : returns the arccosine of val.
+* **Acosh(val)** : returns the inverse hyperbolic cosine of val.
+* **Asin(val)** : returns the arcsine of val.
+* **Asinh(val)** : returns the inverse hyperbolic sine of val.
+* **Atan(val)** : returns the arctangent of val.
+* **Atan2(val1, val2)** : returns the arctangent of val1/val2.
+* **Atanh(val)** : returns the inverse hyperbolic tangent of val.
+* **Ceil(val)** : returns the ceiling of val.
+* **Cos(val)** : returns the cosine of val.
+* **Cosh(val)** : returns the hyperbolic cosine of val.
+* **Exp(val)** : returns the base-e exponential of val.
+* **Floor(val)** : returns the floor of val.
+* **Inf(val)** : returns positive infinity if val >= 0, negative infinity otherwise.
+* **IsInf(val1, val2)** : returns true if val1 is infinity according to the sign of val2.
+* **IsNaN(val)** : returns true if val is not a number (NaN).
+* **Max(vals...)** : returns the maximum value of all vals.
+* **Min(vals...)** : returns the minimum value of all vals.
+* **NaN()** : returns the not-a-number (NaN) value.
+* **Pow(val1, val2)** : returns the base-val1 exponential of val2.
+* **Sin(val)** : returns the sine of val.
+* **Sinh(val)** : returns the hyperbolic sine of val.
+* **Sqrt(val)** : returns the square root of val.
+* **Tan(val)** : returns the tangent of val.
+* **Tanh(val)** : returns the hyperbolic tangent of val.
+* **RandSeed(val)** : initializes the random generator with the val seed.
+* **Rand([val1[, val2]])** : returns a random value >= 0. If val1 is provided, it is used as the higher bound. If both val1 and val2 are provided, val1 is the inclusive lower bound, val2 is the higher bound.
+
 Next: [Native Go API](https://github.com/PuerkitoBio/agora/wiki/Native-Go-API)
