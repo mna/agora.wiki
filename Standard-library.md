@@ -66,4 +66,4 @@ The `conv` module exposes the following methods:
 * **RandSeed(val)** : initializes the random generator with the val seed.
 * **Rand([val1[, val2]])** : returns a random value >= 0. If val1 is provided, it is used as the higher bound. If both val1 and val2 are provided, val1 is the inclusive lower bound, val2 is the higher bound.
 
-Next: [Native Go API](https://github.com/PuerkitoBio/agora/wiki/Native-Go-API)
+Next: [Command-line tool](https://github.com/PuerkitoBio/agora/wiki/Command-line-tool)
