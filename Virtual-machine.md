@@ -48,7 +48,7 @@ The full list of opcodes is available in /bytecode/opcodes.go, while the list of
     - **V** : the variable identified by the string at index `ix` in the K table. It can be a local variable, or a variable reachable in the current scope (defined in a function in the outer-scope). There are no closures at the moment.
     - **N** : the value `nil`.
     - **T** : the `this` reserved identifier.
-    - **F** : the function at in dex `ix` in the module's function table.
+    - **F** : the function at index `ix` in the module's function table.
     - **A** : the `args` reserved identifier.
 * **POP** : pops a value from the stack, stores it in the variable identified by the string at index `ix` in the K table. If the variable does not already exist, it is created as a local variable.
 * **ADD | SUB | MUL | DIV | MOD | AND | OR** : pops two values from the stack, performs the operation, and pushes the result on the stack.
