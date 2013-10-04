@@ -305,6 +305,16 @@ A `continue` statement skips the rest of the `for` body and jumps to the executi
 
 It is an invalid statement outside a `for` loop.
 
+### The range statement
+
+The `range` statement is used in `for` loops and is explained in the `for` statement section.
+
+### The yield statement
+
+The `yield` statement is used to return values to the caller and suspend a function's execution, while waiting to resume after this statement. This effectively turns the function into a coroutine. `yield` returns a value to the caller, but also returns a value to the coroutine once it is resumed.
+
+A coroutine is resumed simply by calling the function again.
+
 ## Built-in functions
 
 Agora has eleven (11) predeclared built-in functions. They are first-class function values like any other agora function, but their reserved identifier cannot be overridden.
