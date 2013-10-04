@@ -203,6 +203,21 @@ Most operators have the obvious meaning.
 * `++` : adds 1 to an existing variable, and assigns it to itself
 * `--` : subtracts 1 from an existing variable, and assigns it to itself
 
+### Arithmetic and comparison operations
+
+All binary arithmetic operations (`+`, `-`, `*`, `/`, `%`) are defined on numbers. The `+` is also defined on strings, resulting in a concatenation of both values. The unary minus operation is defined on numbers.
+
+Also, all arithmetic operations can be defined on objects, using the relevant meta-method (i.e. `__div` for `/`). If any of the operands is an object with the correct meta-method, the operation will be executed via this meta-method, using the left operand's meta-method if applicable, otherwise the right operand's.
+
+Using arithmetic operations with any other value type results in a runtime error.
+
+All types of values can be compared. For values of the same type, numbers, strings and booleans have the expected ordering (for booleans, `true` is greater than `false`). Nil can only be equal to itself. Objects without the `__cmp` meta-method, functions and custom values can be equal, but always return the first operand as `lower than` if `<` or `>` is requested (there is no logical ordering possible).
+
+As for arithmetic operations, if an object with the `__cmp` meta-method is an operand, this function is called to execute the comparison, regardless of the type of the other value. The left operand's meta-method is called if applicable, otherwise the right operand's.
+
+The full matrix of arithmetic and comparison behaviour is available in this spreadsheet:
+https://docs.google.com/spreadsheet/ccc?key=0Atx1KnJmATDcdEV1TGhYTmxGWjRTbjBvdy00aWczRHc&usp=sharing
+
 ## Statements
 
 ### Increment and decrement
