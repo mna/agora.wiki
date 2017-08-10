@@ -64,7 +64,7 @@ The following symbols represent operators and delimiters in the language:
 
 * ( ) [ ] { }
 * . , ; :
-* + - * / % ! && || ?
+* \+ \- \* / % ! && || ?
 * == != < <= > >=
 * = := += -= *= /= %=
 * ++ --
